@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer School on Climate Responsive Land Governance 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple-dark: #3d1a6e;
+      --purple-mid: #5e2d9e;
+      --purple-light: #8a5cbf;
+      --purple-pale: #c8aee8;
+      --purple-bg: #f0e9f8;
+      --accent: #7b3fc4;
+      --gold: #c9a84c;
+      --text-dark: #1a1225;
+      --text-mid: #3e2d5c;
+      --text-light: #7a6a92;
+      --white: #ffffff;
+      --off-white: #faf7ff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ──────────── NAV ──────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(61,26,110,0.97);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--white); font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .nav-brand span { color: var(--purple-pale); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--purple-pale); }
+
+    /* ──────────── HERO ──────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0535 0%, #3d1a6e 45%, #5e2d9e 80%, #7b3fc4 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 5rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 50% 40%, rgba(138,92,191,0.3) 0%, transparent 70%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+      background: var(--off-white);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    /* Decorative circles */
+    .hero-deco {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-deco.d1 { width: 600px; height: 600px; top: -200px; right: -200px; }
+    .hero-deco.d2 { width: 400px; height: 400px; bottom: -100px; left: -150px; }
+    .hero-deco.d3 { width: 250px; height: 250px; top: 80px; left: 80px; border-color: rgba(255,255,255,0.04); }
+
+    .hero-content { position: relative; z-index: 1; max-width: 820px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--purple-pale);
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .hero h1 em { color: var(--purple-pale); font-style: normal; }
+
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.7);
+      max-width: 580px; margin: 0 auto 2.5rem;
+      line-height: 1.7; font-weight: 300;
+    }
+
+    .hero-meta {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .hero-meta-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.85); font-size: 0.9rem;
+    }
+    .hero-meta-item svg { width: 16px; height: 16px; opacity: 0.7; }
+
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--white); color: var(--purple-dark);
+      padding: 0.85rem 2.2rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+    /* Logo strip */
+    .logo-strip {
+      position: relative; z-index: 1;
+      margin-top: 4rem;
+      display: flex; gap: 2.5rem; align-items: center; justify-content: center; flex-wrap: wrap;
+    }
+    .logo-strip-label {
+      color: rgba(255,255,255,0.4); font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; width: 100%; text-align: center; margin-bottom: 0.5rem;
+    }
+    .logo-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ──────────── SECTION WRAPPER ──────────── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--text-dark); font-weight: 700; line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-lead {
+      font-size: 1.05rem; color: var(--text-light);
+      max-width: 640px; line-height: 1.75; font-weight: 300;
+    }
+
+    /* ──────────── ABOUT ──────────── */
+    #about { background: var(--off-white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: start; margin-top: 3rem;
+    }
+    .about-text p {
+      font-size: 1rem; color: var(--text-mid); line-height: 1.8;
+      margin-bottom: 1.2rem; font-weight: 300;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-mid));
+      border-radius: 16px; padding: 2.5rem;
+      color: white;
+    }
+    .highlight-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; margin-bottom: 1.2rem;
+      color: var(--purple-pale);
+    }
+    .highlight-box ul { list-style: none; }
+    .highlight-box li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem; color: rgba(255,255,255,0.85);
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-weight: 300;
+    }
+    .highlight-box li:last-child { border-bottom: none; }
+    .highlight-box li::before {
+      content: '→'; color: var(--purple-pale); flex-shrink: 0; font-size: 0.85rem;
+    }
+
+    /* ──────────── QUICK FACTS ──────────── */
+    .facts-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .fact-card {
+      background: var(--white);
+      border: 1px solid rgba(94,45,158,0.12);
+      border-radius: 14px; padding: 1.8rem 1.4rem;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .fact-card:hover { box-shadow: 0 8px 32px rgba(94,45,158,0.12); transform: translateY(-3px); }
+    .fact-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--accent); font-weight: 700;
+    }
+    .fact-label { font-size: 0.82rem; color: var(--text-light); margin-top: 0.3rem; font-weight: 500; }
+
+    /* ──────────── THEMES ──────────── */
+    #themes { background: var(--purple-bg); }
+    .themes-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .theme-card {
+      background: var(--white); border-radius: 14px; padding: 1.8rem;
+      border-left: 4px solid var(--accent);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .theme-card:hover { box-shadow: 0 8px 28px rgba(94,45,158,0.14); transform: translateY(-3px); }
+    .theme-num {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--accent); color: white;
+      font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .theme-card h3 { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.6rem; }
+    .theme-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; font-weight: 300; }
+
+    /* ──────────── SCHEDULE ──────────── */
+    #schedule { background: var(--off-white); }
+    .day-tabs {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; margin-top: 2.5rem;
+    }
+    .day-tab {
+      padding: 0.55rem 1.3rem; border-radius: 999px;
+      border: 2px solid transparent;
+      background: var(--white);
+      border-color: rgba(94,45,158,0.2);
+      font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; color: var(--text-light);
+      transition: all 0.2s;
+    }
+    .day-tab.active, .day-tab:hover {
+      background: var(--accent); border-color: var(--accent); color: white;
+    }
+    .day-content { display: none; }
+    .day-content.active { display: block; }
+    .day-header {
+      background: linear-gradient(90deg, var(--purple-dark), var(--purple-mid));
+      border-radius: 12px 12px 0 0;
+      padding: 1.4rem 2rem; color: white;
+    }
+    .day-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+    .day-header p { font-size: 0.82rem; color: var(--purple-pale); margin-top: 0.3rem; }
+    .schedule-table { width: 100%; border-collapse: collapse; background: white; border-radius: 0 0 12px 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .schedule-table tr:nth-child(even) { background: var(--purple-bg); }
+    .schedule-table tr.break-row { background: #f5f0fa; }
+    .schedule-table td { padding: 1rem 1.4rem; font-size: 0.9rem; border-bottom: 1px solid rgba(94,45,158,0.07); }
+    .schedule-table td:first-child { color: var(--accent); font-weight: 600; white-space: nowrap; min-width: 130px; }
+    .schedule-table td.session-label { color: var(--text-light); font-size: 0.8rem; }
+    .day-highlight {
+      background: var(--purple-bg); border-left: 3px solid var(--accent);
+      padding: 1.2rem 1.5rem; margin-top: 1rem; border-radius: 0 8px 8px 0;
+      font-size: 0.88rem; color: var(--text-mid); line-height: 1.7;
+    }
+
+    /* ──────────── FIELD VISIT ──────────── */
+    .field-visit-card {
+      background: linear-gradient(135deg, #1a0535 0%, #3d1a6e 100%);
+      border-radius: 20px; padding: 3rem; color: white; margin-top: 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    .field-visit-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; margin-bottom: 1rem; color: var(--purple-pale);
+    }
+    .field-visit-card p { font-size: 0.92rem; line-height: 1.8; color: rgba(255,255,255,0.75); margin-bottom: 1rem; font-weight: 300; }
+    .logistics-list { list-style: none; margin-top: 1.5rem; }
+    .logistics-list li {
+      padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.88rem; color: rgba(255,255,255,0.8);
+      display: flex; gap: 0.7rem; align-items: flex-start;
+    }
+    .logistics-list li::before { content: '✦'; color: var(--purple-pale); font-size: 0.7rem; flex-shrink: 0; margin-top: 3px; }
+
+    /* ──────────── PARTICIPANTS ──────────── */
+    #participants { background: var(--purple-bg); }
+    .participants-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem; margin-top: 3rem;
+    }
+    .participant-card {
+      background: white; border-radius: 12px; padding: 1.5rem 1.2rem;
+      text-align: center; transition: box-shadow 0.2s;
+    }
+    .participant-card:hover { box-shadow: 0 6px 24px rgba(94,45,158,0.14); }
+    .participant-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--purple-bg); margin: 0 auto 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .participant-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); }
+
+    /* ──────────── CROSS-CUTTING ──────────── */
+    .cross-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .cross-card {
+      background: white; border-radius: 14px; padding: 2rem;
+      border-top: 4px solid var(--accent);
+      text-align: center;
+    }
+    .cross-card h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 0.7rem; }
+    .cross-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ──────────── ORGANIZERS ──────────── */
+    #organizers { background: var(--off-white); }
+    .org-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 3rem;
+    }
+    .org-card {
+      background: white; border-radius: 16px; padding: 2rem;
+      border: 1px solid rgba(94,45,158,0.1);
+      transition: box-shadow 0.2s;
+    }
+    .org-card:hover { box-shadow: 0 8px 28px rgba(94,45,158,0.12); }
+    .org-badge {
+      display: inline-block;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; background: var(--purple-bg);
+      color: var(--accent); padding: 0.3rem 0.8rem; border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .org-name-tag {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-mid));
+      color: white; border-radius: 10px; padding: 0.8rem 1rem;
+      font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+      margin-bottom: 1rem; text-align: center;
+    }
+    .org-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.75; font-weight: 300; }
+
+    .partners-section { margin-top: 3rem; }
+    .partners-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--text-dark); margin-bottom: 1.5rem;
+    }
+    .partners-list {
+      display: flex; flex-wrap: wrap; gap: 0.8rem;
+    }
+    .partner-tag {
+      background: var(--purple-bg); border: 1px solid rgba(94,45,158,0.2);
+      padding: 0.5rem 1rem; border-radius: 8px;
+      font-size: 0.82rem; color: var(--text-mid); font-weight: 500;
+    }
+
+    /* ──────────── PRACTICAL INFO ──────────── */
+    #info { background: var(--purple-bg); }
+    .info-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 3rem;
+    }
+    .info-card {
+      background: white; border-radius: 16px; padding: 2rem;
+    }
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--purple-dark);
+      margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .info-list { list-style: none; }
+    .info-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--purple-bg);
+      font-size: 0.88rem; color: var(--text-mid);
+      display: flex; gap: 0.8rem; align-items: flex-start;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list li b { color: var(--text-dark); font-weight: 600; min-width: 80px; }
+
+    .cert-banner {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-mid));
+      border-radius: 16px; padding: 2.5rem; text-align: center; color: white;
+      margin-top: 2.5rem;
+    }
+    .cert-banner h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem;
+      color: var(--purple-pale); margin-bottom: 0.8rem;
+    }
+    .cert-banner p { font-size: 0.92rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+
+    /* ──────────── TOPICS ──────────── */
+    #topics { background: var(--off-white); }
+    .topics-4col {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .topic-col { background: white; border-radius: 14px; padding: 1.5rem; }
+    .topic-col-head {
+      font-weight: 700; font-size: 0.88rem;
+      color: var(--accent); margin-bottom: 1rem;
+      padding-bottom: 0.6rem; border-bottom: 2px solid var(--purple-bg);
+    }
+    .topic-col ul { list-style: none; }
+    .topic-col li {
+      font-size: 0.82rem; color: var(--text-light);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--purple-bg);
+      line-height: 1.5;
+    }
+    .topic-col li:last-child { border-bottom: none; }
+
+    /* ──────────── FOOTER ──────────── */
+    footer {
+      background: var(--purple-dark);
+      color: rgba(255,255,255,0.7);
+      text-align: center; padding: 3rem 2rem;
+    }
+    footer .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: white; margin-bottom: 0.5rem;
+    }
+    footer p { font-size: 0.85rem; line-height: 1.7; margin-bottom: 0.3rem; }
+    footer a { color: var(--purple-pale); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+    .footer-divider { width: 60px; height: 2px; background: var(--purple-pale); margin: 1.5rem auto; opacity: 0.4; }
+
+    /* ──────────── RESPONSIVE ──────────── */
+    @media (max-width: 900px) {
+      .about-grid, .info-grid, .org-grid, .field-visit-card { grid-template-columns: 1fr; gap: 2rem; }
+      .topics-4col { grid-template-columns: 1fr 1fr; }
+      .facts-row { grid-template-columns: repeat(2, 1fr); }
+      .cross-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .topics-4col, .facts-row { grid-template-columns: 1fr; }
+      section { padding: 3.5rem 1.2rem; }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content > * { animation: fadeUp 0.7s ease both; }
+    .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.5s; }
+    .hero-content > *:nth-child(5) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">CRLG <span>Summer School 2026</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#organizers">Organizers</a></li>
+    <li><a href="#info">Info</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-deco d1"></div>
+  <div class="hero-deco d2"></div>
+  <div class="hero-deco d3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">International Summer School · April 2026</div>
+    <h1>Summer School on<br><em>Climate Responsive</em><br>Land Governance</h1>
+    <p class="hero-sub">Equipping land professionals for a resilient and climate-secure governance across South Asia and beyond.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        21 – 26 April 2026
+      </div>
+      <div class="hero-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Dhulikhel, Nepal
+      </div>
+      <div class="hero-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        6 Days Intensive
+      </div>
+    </div>
+    <a href="#about" class="hero-cta">Explore Programme ↓</a>
+
+    <div class="logo-strip">
+      <div class="logo-strip-label">Jointly Organized By</div>
+      <div class="logo-pill">LMTC · Nepal</div>
+      <div class="logo-pill">Landstack · India</div>
+      <div class="logo-pill">ILC · Asia</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK FACTS -->
+<div style="background:var(--off-white); padding: 0 2rem 3rem;">
+  <div class="container">
+    <div class="facts-row">
+      <div class="fact-card">
+        <div class="fact-number">6</div>
+        <div class="fact-label">Days of Learning</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">5</div>
+        <div class="fact-label">Core Themes</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">3+</div>
+        <div class="fact-label">Countries Represented</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">8+</div>
+        <div class="fact-label">Partner Organizations</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <span class="section-eyebrow">About the Programme</span>
+    <h2 class="section-title">Why Climate Responsive<br>Land Governance?</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>This intensive six-day international summer school brings together land governance practitioners, policymakers, researchers, and field experts from across Nepal, India and other countries to explore the intersection of climate change and land governance systems.</p>
+        <p>As climate change increasingly threatens land tenure security, agricultural productivity, and community resilience — particularly for the most vulnerable populations — there is an urgent need for adaptive and equitable land governance frameworks that can withstand and respond to these pressures.</p>
+        <p>The programme is hosted at the <strong>Caritas Nepal Training Center, Dhulikhel</strong> and commences with a formal inauguration in the presence of officials from the Ministry of Land Management, Cooperatives & Poverty Alleviation (MoLMCPA).</p>
+      </div>
+      <div>
+        <div class="highlight-box">
+          <h3>Programme Objectives</h3>
+          <ul>
+            <li>Build understanding of climate-responsive land governance concepts and frameworks</li>
+            <li>Examine global and regional policy frameworks on land and climate resilience</li>
+            <li>Share case studies and practical experiences from South Asian countries</li>
+            <li>Explore tools, technologies, and innovations for sustainable land management</li>
+            <li>Develop action plans for climate-responsive approaches in participants' contexts</li>
+            <li>Foster a regional network of practitioners committed to climate-responsive land governance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section id="themes">
+  <div class="container">
+    <span class="section-eyebrow">Core Themes</span>
+    <h2 class="section-title">Five Pillars of the Programme</h2>
+    <p class="section-lead">Each day of the school is anchored to a core theme, building from foundational concepts to practical action.</p>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <div class="theme-num">1</div>
+        <h3>Climate Risks & Land Governance in South Asia</h3>
+        <p>Understanding how climate risks interact with land tenure, land use, and governance systems. Exploring regional trends, vulnerabilities, and the rationale for integrating climate action into land policy.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">2</div>
+        <h3>Policy & Institutional Frameworks</h3>
+        <p>Reviewing global frameworks including SDGs, Fit for Purpose Land Administration (FFP), FELA, and LGAF and their application in South Asian contexts and beyond.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">3</div>
+        <h3>Tools & Techniques for Climate Responsive Land Governance</h3>
+        <p>Exploring GeoICT, GIS technologies, land information systems, and innovative tools being applied to improve land governance under climate stress, with case studies from Nepal and the region.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">4</div>
+        <h3>Social Dimension</h3>
+        <p>Examining gender responsiveness, pro-poor approaches, community stewardship, and participatory planning in the face of climate-driven land degradation.</p>
+      </div>
+      <div class="theme-card">
+        <div class="theme-num">5</div>
+        <h3>Action Planning & Way Forward</h3>
+        <p>Synthesizing learning into actionable plans. Group presentations, panel discussions on transboundary impacts, and commitment to implementing climate-responsive land governance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="container">
+    <span class="section-eyebrow">Programme Schedule</span>
+    <h2 class="section-title">Day-by-Day Agenda</h2>
+    <p class="section-lead">Six intensive days of sessions, case studies, field visit, and collaborative planning — 9:00 AM to 5:30 PM daily.</p>
+
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="showDay('d1',this)">Day 1 · Apr 21</button>
+      <button class="day-tab" onclick="showDay('d2',this)">Day 2 · Apr 22</button>
+      <button class="day-tab" onclick="showDay('d3',this)">Day 3 · Apr 23</button>
+      <button class="day-tab" onclick="showDay('d4',this)">Day 4 · Apr 24</button>
+      <button class="day-tab" onclick="showDay('d5',this)">Day 5 · Apr 25</button>
+      <button class="day-tab" onclick="showDay('d6',this)">Day 6 · Apr 26</button>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-content active" id="d1">
+      <div class="day-header">
+        <h3>Day 1 — 21 April 2026</h3>
+        <p>Theme: Climate Risks and Land Governance in South Asia</p>
+      </div>
+      <table class="schedule-table">
+        <tr><td>9:00 – 10:15</td><td><b>Session 1</b></td><td>Formal Opening and Welcome — MoLMCPA guests, partners, stakeholders and guests</td></tr>
+        <tr class="break-row"><td>10:15 – 10:45</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>10:45 – 12:00</td><td><b>Session 2</b></td><td>Why Learning Climate Responsive Land Governance — Introduction, Mapping Expectations</td></tr>
+        <tr class="break-row"><td>12:00 – 12:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>12:15 – 13:30</td><td><b>Session 3</b></td><td>Land Use – Land Tenure – Climate Nexus</td></tr>
+        <tr class="break-row"><td>13:30 – 14:30</td><td colspan="2"><i>🍽 Lunch Break</i></td></tr>
+        <tr><td>14:30 – 15:45</td><td><b>Session 4</b></td><td>Land Governance: Concept, Approaches, Trends</td></tr>
+        <tr class="break-row"><td>15:45 – 16:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>16:15 – 17:30</td><td><b>Session 5</b></td><td>Impacts of Climate Change and Action on Land and Rationale for Climate Responsive Land Governance</td></tr>
+      </table>
+      <div class="day-highlight">The summer school commences with a formal inauguration at LMTC, Dhulikhel. Morning sessions establish the conceptual framework; afternoon sessions dive into the land use-tenure-climate nexus and examine global trends and impacts of climate change on land.</div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-content" id="d2">
+      <div class="day-header">
+        <h3>Day 2 — 22 April 2026</h3>
+        <p>Theme: Policy & Institutional Frameworks</p>
+      </div>
+      <table class="schedule-table">
+        <tr><td>9:00 – 10:15</td><td><b>Session 1</b></td><td>Global Frameworks on Land Policy and Governance — SDG, FFP, FELA, LGAF</td></tr>
+        <tr class="break-row"><td>10:15 – 10:45</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>10:45 – 12:00</td><td><b>Session 2</b></td><td>Land Administration in South Asia</td></tr>
+        <tr class="break-row"><td>12:00 – 12:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>12:15 – 13:30</td><td><b>Session 3</b></td><td>Addressing Informality through Land Issues Resolving Commission: Case of Nepal</td></tr>
+        <tr class="break-row"><td>13:30 – 14:30</td><td colspan="2"><i>🍽 Lunch Break</i></td></tr>
+        <tr><td>14:30 – 15:45</td><td><b>Session 4</b></td><td>Sharing Cases from the Participants: South Asian Context (I)</td></tr>
+        <tr class="break-row"><td>15:45 – 16:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>16:15 – 17:30</td><td><b>Session 5</b></td><td>Informal Land Markets and Valuation Challenges in Climate-Vulnerable Areas</td></tr>
+      </table>
+      <div class="day-highlight">Day 2 examines policy and institutional frameworks shaping land governance across South Asia. A special session on Nepal's Land Issues Resolving Commission offers a practical case study in addressing informality within a climate-vulnerable context.</div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-content" id="d3">
+      <div class="day-header">
+        <h3>Day 3 — 23 April 2026</h3>
+        <p>Theme: Tools & Techniques for Climate Responsive Land Governance</p>
+      </div>
+      <table class="schedule-table">
+        <tr><td>9:00 – 10:15</td><td><b>Session 1</b></td><td>Sustainable Land Management and Resilient Agriculture Practice — Case Study by UN-Habitat/CSRC/MoLMCPA in Dang</td></tr>
+        <tr class="break-row"><td>10:15 – 10:45</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>10:45 – 12:00</td><td><b>Session 2</b></td><td>Application of GeoICT in Land Governance</td></tr>
+        <tr class="break-row"><td>12:00 – 12:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>12:15 – 13:30</td><td><b>Session 3</b></td><td>Technology (IT/GIS) Innovations for Climate Resilience: Case Study</td></tr>
+        <tr class="break-row"><td>13:30 – 14:30</td><td colspan="2"><i>🍽 Lunch Break</i></td></tr>
+        <tr><td>14:30 – 15:45</td><td><b>Session 4</b></td><td>Sharing Cases from the Participants: South Asian Context (II)</td></tr>
+        <tr class="break-row"><td>15:45 – 16:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>16:15 – 17:30</td><td><b>Session 5</b></td><td>Innovative Tools and Technology for Sustainable Land Management — Case from Roshi River Basin, Panauti, Kavre, Nepal</td></tr>
+      </table>
+      <div class="day-highlight">A hands-on day focused on practical tools for land governance practitioners. Sessions cover GeoICT applications, GIS-based innovations, and real-world case studies from Nepal's Dang and Roshi river basin areas.</div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-content" id="d4">
+      <div class="day-header">
+        <h3>Day 4 — 24 April 2026</h3>
+        <p>🚌 Field Visit — Melamchi Valley, Sindhupalchok</p>
+      </div>
+      <div class="field-visit-card">
+        <div>
+          <h3>Field Visit: Melamchi Valley</h3>
+          <p>The Melamchi Valley field visit is a cornerstone of this summer school — an opportunity to directly observe the intersection of climate change and land governance challenges in a real-world setting.</p>
+          <p>Melamchi, located in Sindhupalchok district, experienced catastrophic flooding in 2021 that dramatically reshaped land use patterns, displaced communities, and exposed critical vulnerabilities in land tenure systems.</p>
+          <p>Topics explored on-site include: post-disaster land governance, community-level responses to climate-induced displacement, rehabilitation and land rights restoration, and integration of traditional and formal land governance systems.</p>
+        </div>
+        <div>
+          <ul class="logistics-list">
+            <li>Departure: 7:00 AM from workshop venue</li>
+            <li>Transportation: Chartered bus provided for all participants</li>
+            <li>Lunch: Provided on-site</li>
+            <li>Recommended: Comfortable walking shoes and outdoor clothing</li>
+            <li>Return to Dhulikhel: Approximately 5:30 PM</li>
+            <li>Coordination: Jagat Deuja and Ram Kumar Sapkota will lead all field activities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 5 -->
+    <div class="day-content" id="d5">
+      <div class="day-header">
+        <h3>Day 5 — 25 April 2026</h3>
+        <p>Theme: Social Dimension</p>
+      </div>
+      <table class="schedule-table">
+        <tr><td>9:00 – 10:15</td><td><b>Session 1</b></td><td>Learning from the Field Visit — Land Degradation and Impact on Livelihood</td></tr>
+        <tr class="break-row"><td>10:15 – 10:45</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>10:45 – 12:00</td><td><b>Session 2</b></td><td>Pro-poor and Gender Responsive Land Governance in the Context of Climate Change</td></tr>
+        <tr class="break-row"><td>12:00 – 12:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>12:15 – 13:30</td><td><b>Session 3</b></td><td>Community Stewardship as a Climate Action</td></tr>
+        <tr class="break-row"><td>13:30 – 14:30</td><td colspan="2"><i>🍽 Lunch Break</i></td></tr>
+        <tr><td>14:30 – 15:45</td><td><b>Session 4</b></td><td>Participatory and Risk Sensitive Land Use Planning</td></tr>
+        <tr class="break-row"><td>15:45 – 16:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>16:15 – 17:30</td><td><b>Session 5</b></td><td>Renewable Energy, Carbon Market and Land Nexus: Case Study</td></tr>
+      </table>
+      <div class="day-highlight">Day 5 brings the human dimension to the forefront with dedicated sessions on gender-responsive and pro-poor land governance, community stewardship, participatory planning, and the emerging nexus between renewable energy, carbon markets, and land rights.</div>
+    </div>
+
+    <!-- Day 6 -->
+    <div class="day-content" id="d6">
+      <div class="day-header">
+        <h3>Day 6 — 26 April 2026</h3>
+        <p>Theme: Action Planning & Way Forward · Closing Ceremony</p>
+      </div>
+      <table class="schedule-table">
+        <tr><td>9:00 – 10:15</td><td><b>Session 1</b></td><td>Land Administration — Practices, Debates and Key Learning from Various Cases in South Asia</td></tr>
+        <tr class="break-row"><td>10:15 – 10:45</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>10:45 – 12:00</td><td><b>Session 2</b></td><td>Tenure Due Diligence as a Tool for Tenure-just Land Use Transition</td></tr>
+        <tr class="break-row"><td>12:00 – 12:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>12:15 – 13:30</td><td><b>Session 3 (Panel)</b></td><td>Transboundary Impact of Climate Change on Land Governance and Way Forward</td></tr>
+        <tr class="break-row"><td>13:30 – 14:30</td><td colspan="2"><i>🍽 Lunch Break</i></td></tr>
+        <tr><td>14:30 – 15:45</td><td><b>Session 4</b></td><td>Group Work and Presentations — Develop and Present a Plan of Action to Mitigate Climate Change Impact on Land</td></tr>
+        <tr class="break-row"><td>15:45 – 16:15</td><td colspan="2"><i>☕ Tea Break</i></td></tr>
+        <tr><td>16:15 – 17:30</td><td><b>Session 5</b></td><td>🎓 Closing Ceremony and Certificate Distribution — MoLMCPA guests, partners, stakeholders and guests</td></tr>
+      </table>
+      <div class="day-highlight">The final day synthesizes the week's learning into forward-looking action, culminating in group action plan presentations and a formal closing ceremony with certificate distribution jointly issued by the organizing partners.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TARGET PARTICIPANTS -->
+<section id="participants">
+  <div class="container">
+    <span class="section-eyebrow">Who Should Attend</span>
+    <h2 class="section-title">Targeted Participants</h2>
+    <p class="section-lead">The school is designed for a diverse cohort of professionals working at the intersection of land, climate, and development.</p>
+    <div class="participants-grid">
+      <div class="participant-card"><div class="participant-icon">🏛️</div><h4>Government Officials</h4><p style="font-size:0.8rem;color:var(--text-light);margin-top:0.4rem;">Land administration, urban/rural planning & climate policy</p></div>
+      <div class="participant-card"><div class="participant-icon">🤝</div><h4>Civil Society & NGOs</h4><p style="font-size:0.8rem;color:var(--text-light);margin-top:0.4rem;">Engaged in land rights and climate resilience</p></div>
+      <div class="participant-card"><div class="participant-icon">🔬</div><h4>Researchers & Academics</h4><p style="font-size:0.8rem;color:var(--text-light);margin-top:0.4rem;">Focused on land tenure and governance</p></div>
+      <div class="participant-card"><div class="participant-icon">🌍</div><h4>Development Practitioners</h4><p style="font-size:0.8rem;color:var(--text-light);margin-top:0.4rem;">From international organizations</p></div>
+      <div class="participant-card"><div class="participant-icon">📊</div><h4>Private Sector</h4><p style="font-size:0.8rem;color:var(--text-light);margin-top:0.4rem;">Involved in land markets and valuation</p></div>
+    </div>
+
+    <!-- Cross-cutting issues -->
+    <div style="margin-top:4rem;">
+      <span class="section-eyebrow">Cross-Cutting Issues</span>
+      <h2 class="section-title" style="margin-bottom:0;">Woven Into Every Session</h2>
+    </div>
+    <div class="cross-row">
+      <div class="cross-card">
+        <h3>⚧ Gender Equity</h3>
+        <p>Ensuring women's land rights and gender-responsive approaches are central to all discussions and frameworks.</p>
+      </div>
+      <div class="cross-card">
+        <h3>🌱 Inclusion</h3>
+        <p>Addressing the needs of marginalized and vulnerable communities facing the frontline of climate-driven land challenges.</p>
+      </div>
+      <div class="cross-card">
+        <h3>🤝 Regional Cooperation</h3>
+        <p>Building transboundary networks for coordinated climate action and shared learning across South Asia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY TOPICS -->
+<section id="topics">
+  <div class="container">
+    <span class="section-eyebrow">Topics at a Glance</span>
+    <h2 class="section-title">What You Will Learn</h2>
+    <div class="topics-4col">
+      <div class="topic-col">
+        <div class="topic-col-head">🗺 Land Governance</div>
+        <ul>
+          <li>Land Use – Tenure – Climate Nexus</li>
+          <li>Land Administration in South Asia</li>
+          <li>Informal Land Markets & Valuation</li>
+          <li>Tenure Due Diligence</li>
+          <li>Land Issues Resolving Commission</li>
+        </ul>
+      </div>
+      <div class="topic-col">
+        <div class="topic-col-head">📋 Policy & Frameworks</div>
+        <ul>
+          <li>SDGs & Land Policy</li>
+          <li>Fit for Purpose Land Administration</li>
+          <li>FELA & LGAF Frameworks</li>
+          <li>Global Frameworks & South Asia</li>
+          <li>Pro-poor Gender Responsive Policy</li>
+        </ul>
+      </div>
+      <div class="topic-col">
+        <div class="topic-col-head">🛰 Technology & Tools</div>
+        <ul>
+          <li>GeoICT in Land Governance</li>
+          <li>GIS & IT Innovations</li>
+          <li>Remote Sensing Applications</li>
+          <li>Digital Land Records</li>
+          <li>Roshi River Basin Case Study</li>
+        </ul>
+      </div>
+      <div class="topic-col">
+        <div class="topic-col-head">👥 Social & Community</div>
+        <ul>
+          <li>Community Stewardship & Climate</li>
+          <li>Gender-responsive Land Governance</li>
+          <li>Participatory Land Use Planning</li>
+          <li>Land Degradation & Livelihoods</li>
+          <li>Carbon Market & Land Nexus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZERS -->
+<section id="organizers">
+  <div class="container">
+    <span class="section-eyebrow">Organizing Partners</span>
+    <h2 class="section-title">Who's Behind the Programme</h2>
+    <p class="section-lead">A collaborative partnership of leading organizations committed to advancing land governance and climate resilience in South Asia.</p>
+    <div class="org-grid">
+      <div class="org-card">
+        <div class="org-badge">Organizing Partner · Nepal</div>
+        <div class="org-name-tag">Land Management Training Center (LMTC)</div>
+        <p>Nepal's premier institution for land management and geomatics education under the Ministry of Land Management, Cooperatives and Poverty Alleviation. Since 1968, LMTC has produced more than 13,000 land professionals at different levels. Certified ISO 9001:2015 for Quality Management in 2022.</p>
+      </div>
+      <div class="org-card">
+        <div class="org-badge">Organizing Partner · India</div>
+        <div class="org-name-tag">Landstack</div>
+        <p>Committed to advancing sustainable, inclusive, and just land governance serving communities, economies, and ecosystems worldwide. Landstack integrates technology, innovative research, and collaborative partnerships to drive policy analysis, capacity building, and cross-sector initiatives with a focus on gender equity and climate action.</p>
+      </div>
+      <div class="org-card">
+        <div class="org-badge">Organizing Partner · Regional</div>
+        <div class="org-name-tag">International Land Coalition – Asia</div>
+        <p>A regional platform of the ILC — a global alliance of over 320 member organizations from 197+ countries committed to people-centred land governance. ILC Asia is a network of 64 civil society organisations in 15 countries advancing secure land rights for people who live on and from land.</p>
+      </div>
+    </div>
+
+    <div class="partners-section">
+      <h3>Supporting Partners</h3>
+      <div class="partners-list">
+        <span class="partner-tag">Community Self Reliance Centre (CSRC) Nepal</span>
+        <span class="partner-tag">UN-Habitat Nepal</span>
+        <span class="partner-tag">Habitat for Humanity Nepal</span>
+        <span class="partner-tag">Kathmandu University (KU)</span>
+        <span class="partner-tag">University of Melbourne</span>
+        <span class="partner-tag">Ministry of Agriculture, Food & Rural Affairs (MAFRA), Republic of Korea</span>
+        <span class="partner-tag">Caritas Nepal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICAL INFO -->
+<section id="info">
+  <div class="container">
+    <span class="section-eyebrow">Practical Information</span>
+    <h2 class="section-title">Venue, Schedule & Logistics</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>📍 Venue & Dates</h3>
+        <ul class="info-list">
+          <li><b>Dates</b> 21 – 26 April 2026</li>
+          <li><b>Venue</b> Caritas Nepal Training Center, Dhulikhel, Nepal</li>
+          <li><b>Daily Hours</b> 9:00 AM – 5:30 PM</li>
+          <li><b>Field Visit</b> 24 April 2026 — Melamchi Valley</li>
+          <li><b>Language</b> English</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>🎒 What to Bring</h3>
+        <ul class="info-list">
+          <li><b></b> Notebook and writing materials</li>
+          <li><b></b> Laptop or tablet (recommended)</li>
+          <li><b></b> Casual outdoor wear for field visit</li>
+          <li><b></b> Business/smart casual for sessions</li>
+          <li><b></b> Personal medications if needed</li>
+          <li><b></b> Business cards for networking</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Daily Structure -->
+    <div class="info-card" style="margin-top:2rem;">
+      <h3>🕘 Daily Programme Structure</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;">
+        <div style="background:var(--purple-bg);border-radius:8px;padding:0.9rem 1rem;font-size:0.83rem;"><b style="color:var(--accent);">9:00 – 10:15</b><br>Morning plenary or technical session</div>
+        <div style="background:var(--purple-bg);border-radius:8px;padding:0.9rem 1rem;font-size:0.83rem;"><b style="color:var(--accent);">10:15 – 10:45</b><br>☕ Tea Break — networking</div>
+        <div style="background:var(--purple-bg);border-radius:8px;padding:0.9rem 1rem;font-size:0.83rem;"><b style="color:var(--accent);">10:45 – 12:00</b><br>Thematic deep-dive or case study</div>
+        <div style="background:var(--purple-bg);border-radius:8px;padding:0.9rem 1rem;font-size:0.83rem;"><b style="color:var(--accent);">12:15 – 13:30</b><br>Presentations or panel discussion</div>
+        <div style="background:var(--purple-bg);border-radius:8px;padding:0.9rem 1rem;font-size:0.83rem;"><b style="color:var(--accent);">13:30 – 14:30</b><br>🍽 Lunch — provided at venue</div>
+        <div style="background:var(--purple-bg);border-radius:8px;padding:0.9rem 1rem;font-size:0.83rem;"><b style="color:var(--accent);">14:30 – 15:45</b><br>Participant sharing or group work</div>
+        <div style="background:var(--purple-bg);border-radius:8px;padding:0.9rem 1rem;font-size:0.83rem;"><b style="color:var(--accent);">16:15 – 17:30</b><br>Closing session of the day</div>
+      </div>
+    </div>
+
+    <div class="cert-banner">
+      <h3>🎓 Certificate of Participation</h3>
+      <p>All participants who attend the full six-day summer school will receive an official Certificate of Participation, awarded at the closing ceremony on 26 April 2026. Certificates are jointly issued by the three organizing partners: LMTC Nepal, Landstack India, and ILC-Asia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Summer School on Climate Responsive Land Governance</div>
+  <p>21 – 26 April 2026 · Dhulikhel, Nepal</p>
+  <div class="footer-divider"></div>
+  <p>For more information, contact the organizing teams:</p>
+  <div class="footer-links">
+    <a href="https://www.lmtc.gov.np" target="_blank">LMTC Nepal — www.lmtc.gov.np</a>
+    <a href="https://www.landstack.org" target="_blank">Landstack — www.landstack.org</a>
+    <a href="https://www.asia.landcoalition.org" target="_blank">ILC-Asia — www.asia.landcoalition.org</a>
+  </div>
+  <p style="margin-top:2rem;font-size:0.78rem;opacity:0.5;">© 2026 LMTC Nepal · Landstack India · ILC-Asia. All rights reserved.</p>
+</footer>
+
+<script>
+  function showDay(id, btn) {
+    document.querySelectorAll('.day-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.day-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
